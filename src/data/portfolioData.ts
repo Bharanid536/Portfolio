@@ -27,6 +27,12 @@ export interface ProjectCaseStudy {
   contributions?: string[];
 }
 
+// Prefix public and copied asset paths with Vite's configured base URL.
+// Local: "/" | GitHub Pages project site: "/Portfolio/"
+const withBase = (assetPath: string): string =>
+  `${import.meta.env.BASE_URL}${assetPath.replace(/^\/+/, '')}`;
+
+
 export const PROFILE = {
   monogram: 'BG',
   name: 'Bharanidharan G',
@@ -41,8 +47,8 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/bharanidharan-g-42068925b',
   behanceLabel: 'behance.net/Bharani',
   behanceUrl: 'https://www.behance.net/Bharani',
-  portrait: '/assets/aistudio/WhatsApp_Image_2026-12-20_at_7.15.54_PM_232e807a.jpeg',
-  resumeUrl: '/assets/aistudio/Bharanidharan_G_.pdf_e0a29568.pdf',
+  portrait: withBase('assets/aistudio/WhatsApp_Image_2026-12-20_at_7.15.54_PM_232e807a.jpeg'),
+  resumeUrl: withBase('assets/aistudio/Bharanidharan_G_.pdf_e0a29568.pdf'),
   resumeFilename: 'Bharanidharan G .pdf.pdf',
 };
 
@@ -98,7 +104,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     tag: 'Dashboard',
     accent: 'blue',
     categories: ['UI/UX & SaaS'],
-    image: '/src/assets/images/project_focult_1797774569037.jpg',
+    image: withBase('src/assets/images/project_focult_1797774569037.jpg'),
     scope: '~50% Product Scope',
     role: 'UI/UX Designer',
     roleSummary:
@@ -154,7 +160,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     tag: 'Web App',
     accent: 'rose',
     categories: ['UI/UX & SaaS', 'Web & Mobile Apps'],
-    image: '/src/assets/images/project_nexlif_1797774566510.jpg',
+    image: withBase('src/assets/images/project_nexlif_1797774566510.jpg'),
     scope: 'Discovery & Map UX',
     role: 'UI/UX Designer',
     roleSummary:
@@ -206,7 +212,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     tag: 'Dashboard',
     accent: 'blue',
     categories: ['UI/UX & SaaS'],
-    image: '/src/assets/images/project_zmm_1797774567311.jpg',
+    image: withBase('src/assets/images/project_zmm_1797774567311.jpg'),
     scope: '~55% Platform Scope',
     role: 'UI/UX Designer',
     roleSummary:
@@ -261,7 +267,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     tag: 'Mobile App',
     accent: 'rose',
     categories: ['Web & Mobile Apps'],
-    image: '/src/assets/images/project_pairbirds_1797774566954.jpg',
+    image: withBase('src/assets/images/project_pairbirds_1797774566954.jpg'),
     scope: 'End-to-End Mobile UX/UI',
     role: 'UI/UX Designer',
     roleSummary:
@@ -315,7 +321,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     tag: 'Web App',
     accent: 'blue',
     categories: ['Web & Mobile Apps'],
-    image: '/src/assets/images/project_vista_live_1797779261879.jpg',
+    image: withBase('src/assets/images/project_vista_live_1797779261879.jpg'),
     scope: 'Figma UI + AI-Assisted Build',
     role: 'UI/UX Designer & Front-End Builder',
     timeline: '2026',
@@ -347,7 +353,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     tag: 'Mobile App',
     accent: 'rose',
     categories: ['Web & Mobile Apps'],
-    image: '/assets/aistudio/Project_Card_Container_d3b3e6fd.jpg',
+    image: withBase('assets/aistudio/Project_Card_Container_d3b3e6fd.jpg'),
     scope: '10-Screen Flow · UX/UI + AI Build',
     role: 'Product Designer & Builder',
     timeline: '2026',
